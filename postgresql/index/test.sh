@@ -2,7 +2,7 @@
 
 source ./postgresql/utils.sh
 
-function schema {
+function unique_index_schema {
   echo "
     drop table if exists users;
 
@@ -19,7 +19,7 @@ function schema {
 function test_unique_index_allows_multiple_null {
     DIR=$(current_dir ${BASH_SOURCE[0]})
 
-    execute "$(schema)"
+    execute "$(unique_index_schema)"
     execute "INSERT INTO users(name, email) VALUES('Alice', 'alice@example.com');"
     execute "INSERT INTO users(name, email) VALUES('Bob', null);"
     execute "INSERT INTO users(name, email) VALUES('Ken', null);"
@@ -32,7 +32,7 @@ function test_unique_index_allows_multiple_null {
 function test_unique_index_prevents_duplicate_non_null {
     DIR=$(current_dir ${BASH_SOURCE[0]})
 
-    execute "$(schema)"
+    execute "$(unique_index_schema)"
     execute "INSERT INTO users(name, email) VALUES('Alice', 'alice@example.com');"
     execute "INSERT INTO users(name, email) VALUES('Alice2', 'alice@example.com');" 2> $DIR/run.output
     
